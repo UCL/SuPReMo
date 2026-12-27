@@ -105,7 +105,9 @@ int main(int argc, char* argv[])
                                                     "the respiratory correspondence model[10]", "<int>" };
   commandLineOptions["-ln"] = { 1, false, "Number of level imagepyramid levels to generate [3]", "<int>" };
   commandLineOptions["-lp"] = { 1, false, "Only perform processing on the first lp levels [ln]", "<int>" };
-  commandLineOptions["-maxFitIt"] = { 1, false, "Maximum number of respiratory correspondence model fitting iterations [300]", "<int>" };
+  const unsigned int defaultMaxModelFittingIterations = 50;
+  commandLineOptions["-maxFitIt"] = { 1, false, "Maximum number of respiratory correspondence model fitting iterations [" +
+                                                std::to_string( defaultMaxModelFittingIterations ) + "]", "<int>" };
   // Help/information
   commandLineOptions["-h"] = { 0, false, "Print help message and exit.", "" };
 
@@ -503,8 +505,7 @@ int main(int argc, char* argv[])
   if (parser->cmdOptionExists( "-lp" )) numberOfLevelsToPerform = parser->getCmdOptionAsInt( "-lp" );
 
   // -maxFitIt
-  // defaults to 300
-  unsigned int maxModelFittingIterations = 50;
+  unsigned int maxModelFittingIterations = defaultMaxModelFittingIterations;
   if (parser->cmdOptionExists( "-maxFitIt" )) maxModelFittingIterations = static_cast<unsigned int>(parser->getCmdOptionAsInt( "-maxFitIt" ));
 
   // -maxSwitchIt
